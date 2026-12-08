@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from sphinx.environment import BuildEnvironment
 
 project = "perfcheck"
+copyright = "2026, perfcheck contributors"  # noqa: A001 - Sphinx configuration name.
 needs_sphinx = "9.1"
 extensions = [
     "autoapi.extension",
