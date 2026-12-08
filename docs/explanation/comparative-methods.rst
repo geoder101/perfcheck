@@ -121,7 +121,7 @@ can repeat between draws. That differs from a bootstrap's with-replacement
 resampling within each cohort. This transparent calculation is confined to the
 lesson; no homemade production p-value routine or reusable test API is added.
 See `SciPy's permutation_test definition and randomized-test convention
-<https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html>`_.
+<https://docs.scipy.org/doc/scipy-1.18.0/reference/generated/scipy.stats.permutation_test.html>`_.
 A null-tail probability is not the probability that the null is true; a large
 one does not establish equivalence, and a small one does not establish causality.
 
