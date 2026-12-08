@@ -67,7 +67,7 @@ Location and tails
 
    * :math:`y_i` is the observation at zero-based position :math:`i` after
      sorting by value, not timestamp; :math:`n` is the retained observation count.
-   * :math:`p` is the quantile probability between 0 and 1, so P90 uses 0.90,
+   * :math:`p` is the quantile probability between 0 and 1, so p90 uses 0.90,
      not 90. The fractional zero-based rank :math:`h=(n-1)p` locates it between
      the first position, 0, and the last position, :math:`n-1`.
    * :math:`k=\lfloor h\rfloor` rounds that rank down to the lower neighbor's
@@ -81,14 +81,14 @@ Location and tails
 
    A tail quantile describes a position in this run's retained values, not a
    service-level guarantee. Sparse samples, a short window, or a workload that
-   misses rare events can make P90, P95, and especially P99 misleading.
+   misses rare events can make p90, p95, and especially p99 misleading.
 
-   Worked example: for sorted values :math:`(2, 4, 6, 8)`, P50 has
-   :math:`h=1.5` and is :math:`5`; P90 has :math:`h=2.7` and is
-   :math:`0.3(6)+0.7(8)=7.4`. The same linear rule gives P95 = 7.7 and
-   P99 = 7.94.
+   Worked example: for sorted values :math:`(2, 4, 6, 8)`, p50 has
+   :math:`h=1.5` and is :math:`5`; p90 has :math:`h=2.7` and is
+   :math:`0.3(6)+0.7(8)=7.4`. The same linear rule gives p95 = 7.7 and
+   p99 = 7.94.
 
-   For P50 in that example, :math:`n=4`, :math:`p=0.5`, :math:`h=1.5`,
+   For p50 in that example, :math:`n=4`, :math:`p=0.5`, :math:`h=1.5`,
    :math:`k=1`, and :math:`g=0.5`. The neighbors are :math:`y_1=4` and
    :math:`y_2=6`, so the contributions are :math:`0.5(4)=2` and
    :math:`0.5(6)=3`, totaling 5. At :math:`p=0`, the rule returns :math:`y_0=2`;
@@ -97,7 +97,7 @@ Location and tails
    single retained observation, both neighbors are the same value for every
    probability.
 
-   A finite-sample interpolated P95 needn't have exactly 95% of observed values
+   A finite-sample interpolated p95 needn't have exactly 95% of observed values
    below it. In this four-point example, only three of four values are below
    7.7. The interpolation convention provides a reproducible estimate, not
    an exact statement about empirical ranks. A p95 is also unrelated to a
@@ -306,8 +306,8 @@ From one summary to a cohort
 ---------------------------------
 
 Suppose two runs have retained values ``(1, 1, 1, 9)`` and ``(5, 5, 5, 5)``.
-Their linear P95 values are 7.8 and 5, so the mean of the per-run P95 values
-is 6.4. Pooling all eight observations instead gives P95 = 7.6. These answer
+Their linear p95 values are 7.8 and 5, so the mean of the per-run p95 values
+is 6.4. Pooling all eight observations instead gives p95 = 7.6. These answer
 different questions even with equal run sizes; unequal sizes also change
 the weighting. Perfcheck compares the run-level scalars and doesn't pool
 the raw points to make a cohort quantile.

@@ -82,17 +82,17 @@ Bonferroni allocation across enabled gates before method selection.
        lower bound strictly with the practical threshold.
      - This is the only path that can yield ``PASS`` or ``FAIL``. Equality with
        the threshold is ``PASS``. The fixed cohort fixture in
-       ``tests/test_bootstrap.py`` and the directional equality cases in
-       ``tests/test_policy_outcomes.py`` are deterministic examples. Run
-       ``examples/08-bootstrap-and-decisions.py`` for the corresponding
+       `tests/test_bootstrap.py`_ and the directional equality cases in
+       `tests/test_policy_outcomes.py`_ are deterministic examples. Run
+       `examples/08-bootstrap-and-decisions.py`_ for the corresponding
        teaching demonstration.
    * - Advisory single-current reference
      - Exactly one eligible, comparable current run and enough baseline runs
        select the upper-tail oriented baseline reference. A strict anomaly can
        be recorded.
      - The result is ``INCONCLUSIVE`` even when the anomaly is true. The
-       reference fixture in ``tests/test_bootstrap.py`` and the anomaly cases
-       in ``tests/test_policy_outcomes.py`` show this rule.
+       reference fixture in `tests/test_bootstrap.py`_ and the anomaly cases
+       in `tests/test_policy_outcomes.py`_ show this rule.
    * - Incomparable or inadequate evidence after input validation
      - Exclusions leave too few eligible runs, or policy hash, fingerprint,
        interval, or requested mode is incompatible.
@@ -203,12 +203,13 @@ Method alternatives are teaching material, not decision engines
 The methods below answer different questions. Their entries identify either a
 deterministic perfcheck fixture or a cited source, rather than presenting an
 unsupported computation as product evidence. The runnable contrast in
-``examples/08-bootstrap-and-decisions.py`` shows the oriented bootstrap rule and
-a Welch statistic without calculating a p-value.
+`examples/08-bootstrap-and-decisions.py`_ shows the oriented bootstrap rule and
+Welch's t-statistic without calculating a p-value.
 
 :doc:`comparative-methods` and `Lesson 10 <https://github.com/geoder101/perfcheck/blob/main/examples/10-comparative-methods.py>`_ compute deterministic educational
-Welch/t, seeded permutation, tied-rank and Bayesian contrasts. Each has its own
-dataset, question, assumptions, result and explicit non-verdict boundary.
+Welch's t-statistic, seeded permutation, tied-rank and Bayesian contrasts.
+Each has its own dataset, question, assumptions, result and explicit non-verdict
+boundary.
 
 .. list-table:: Method artifacts and boundaries
    :header-rows: 1
@@ -228,28 +229,28 @@ dataset, question, assumptions, result and explicit non-verdict boundary.
        ``test_bootstrap_cohorts_use_pcg64_draw_order_and_linear_quantiles``.
        Seed 19, effective alpha 0.025 and 4000 draws give observed effect
        1.1357142857142852 and lower bound -3.9287500000000004. The same
-       mechanics are visible in ``examples/08-bootstrap-and-decisions.py``.
+       mechanics are visible in `examples/08-bootstrap-and-decisions.py`_.
      - The lower decision bound is approximate percentile-bootstrap policy
        evidence, not a p-value or an interval with demonstrated nominal
        coverage. Its strict threshold rule yields the documented verdict.
      - Implemented. It determines perfcheck ``PASS`` or ``FAIL`` only after
        valid multi-run method selection.
-   * - Welch or t-test
+   * - Welch's t-test
      - Do two sample means differ under a specified null model? Welch's
-       formulation permits unequal variances and uses an approximate degrees of
-       freedom. Independent samples and an appropriate normal approximation
-       are needed for its usual tail interpretation. A pooled t-test adds an
-       equal-variance assumption; paired designs are distinct.
+       formulation permits unequal variances and uses an approximation for the
+       degrees of freedom. Independent samples and an appropriate normal
+       approximation are needed for its usual tail interpretation. A pooled
+       t-test adds an equal-variance assumption; paired designs are distinct.
      - `NIST's two-sample t-test reference
        <https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm>`_
        gives the statistic and Welch--Satterthwaite degrees of freedom.
-     - A t statistic or a model-based tail calculation would concern the chosen
+     - A t-statistic or a model-based tail calculation would concern the chosen
        null model, not the configured practical threshold policy.
      - It does not determine perfcheck PASS/FAIL.
-   * - F variance test
+   * - F-test for variances
      - Does a variance ratio support a specified equal-variance null? A p-value
        is a tail probability under a stated model and selected tail. The usual
-       F variance test assumes independent normal samples and is sensitive to
+       F-test assumes independent normal samples and is sensitive to
        nonnormality; it is not a general test of mean regression.
      - `NIST's F-test reference
        <https://www.itl.nist.gov/div898/handbook/eda/section3/eda359.htm>`_
@@ -259,7 +260,7 @@ dataset, question, assumptions, result and explicit non-verdict boundary.
        true, nor is a large p-value proof of equivalence.
      - It does not determine perfcheck PASS/FAIL.
    * - Permutation test
-     - Is a chosen statistic unusual under label relabeling? The randomization
+     - Is a chosen statistic unusual under relabeling? The randomization
        or exchangeability justification must match the data-generating design.
      - `Millman, Ottoboni, and Stark's permutation text
        <https://statlab.github.io/permute/permute.pdf>`_ describes the
@@ -271,7 +272,7 @@ dataset, question, assumptions, result and explicit non-verdict boundary.
      - Do two independent samples show a rank-based location or distributional
        contrast? Its interpretation depends on the target hypothesis, ties, and
        the assumptions attached to the chosen version.
-     - `Johns Hopkins lecture notes on the Mann/Whitney test
+     - `Johns Hopkins lecture notes on the Mann--Whitney test
        <https://biostat.jhsph.edu/~iruczins/teaching/140.652/lecture26.pdf>`_
        describe rank sums, independent errors, and the normality distinction.
      - A rank statistic is a contrast of ordered observations, not an oriented
@@ -290,12 +291,12 @@ dataset, question, assumptions, result and explicit non-verdict boundary.
        explicit model, not a relabeling of a bootstrap percentile.
      - It does not determine perfcheck PASS/FAIL.
 
-**perfcheck does not implement t-tests, Welch tests, F-tests, or p-values.**
+**perfcheck does not implement t-tests (including Welch's), F-tests, or p-values.**
 It also does not implement permutation tests, Mann--Whitney tests, or Bayesian
-inference. It does not calculate a t statistic, a Welch degrees of freedom, an
-F statistic, a p-value, a permutation distribution, a rank statistic, or a
-posterior. These concepts appear here only to prevent a familiar term from being
-read into the implemented bootstrap and threshold policy.
+inference. It does not calculate a t-statistic, Welch--Satterthwaite degrees of
+freedom, an F-statistic, a p-value, a permutation distribution, a rank statistic,
+or a posterior. These concepts appear here only to prevent a familiar term from
+being read into the implemented bootstrap and threshold policy.
 
 Interpretation boundaries
 -------------------------
@@ -343,3 +344,7 @@ to exercise the rule and :doc:`plain-python-mechanics` to check its arithmetic.
 `Lab 10 <https://github.com/geoder101/perfcheck/blob/main/examples/10-comparative-methods.py>`_ and
 :doc:`comparative-methods` then show why a null-tail probability, a rank contrast
 or a Bayesian posterior cannot silently replace that rule.
+
+.. _tests/test_bootstrap.py: https://github.com/geoder101/perfcheck/blob/main/tests/test_bootstrap.py
+.. _tests/test_policy_outcomes.py: https://github.com/geoder101/perfcheck/blob/main/tests/test_policy_outcomes.py
+.. _examples/08-bootstrap-and-decisions.py: https://github.com/geoder101/perfcheck/blob/main/examples/08-bootstrap-and-decisions.py

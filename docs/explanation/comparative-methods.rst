@@ -14,8 +14,8 @@ separate: what quantity is estimated, what repeated-data model justifies its
 uncertainty, and what action follows? A mean difference, rank score and
 exceedance probability need not agree because they estimate different things.
 
-Welch/t
--------
+Welch's t-test
+--------------
 
 Dataset: independent toy current runs ``(4, 5, 6)`` and baseline runs
 ``(1, 2, 3)``, in a common measurement unit.
@@ -24,8 +24,8 @@ Question: how separated are the two means in estimated standard-error units?
 
 Assumptions: independent samples, finite nonzero variance, and normal populations
 or a suitable approximation for the usual t-tail interpretation. With only three
-runs per group, these observations cannot establish that approximation. Welch
-uses each group's own variance; a pooled t-test additionally assumes equal
+runs per group, these observations cannot establish that approximation. Welch's
+test uses each group's own variance; a pooled t-test additionally assumes equal
 population variances, and paired designs need a different analysis.
 
 Result: means 5 and 2, sample variances 1 and 1 give
@@ -38,7 +38,7 @@ To see why the denominator has this form, independence gives
 :math:`\operatorname{Var}(\overline X_c-\overline X_b)=
 \sigma_c^2/n_c+\sigma_b^2/n_b`. Replace the unknown variances with sample
 variances, each computed with denominator :math:`n_g-1`. For a null difference
-:math:`\Delta_0`, Welch uses
+:math:`\Delta_0`, Welch's t-statistic and approximate degrees of freedom are
 
 .. math::
 
@@ -48,9 +48,10 @@ variances, each computed with denominator :math:`n_g-1`. For a null difference
         {(s_c^2/n_c)^2/(n_c-1)+(s_b^2/n_b)^2/(n_b-1)}.
 
 The degrees-of-freedom approximation accounts for the estimated denominator.
-Even with independent normal populations and unequal variances, the usual
-Welch t reference is generally an approximation, not an exact pivot. In this
-equal-size, equal-sample-variance example it gives :math:`\nu=4`.
+Even with independent normal populations and unequal variances, Welch's
+t-statistic generally has only an approximate t-distribution under the null.
+In this equal-size, equal-sample-variance example, the degrees-of-freedom
+approximation gives :math:`\nu=4`.
 For a preselected higher-mean alternative the model-based tail would be
 :math:`\Pr(t_\nu\geq t_{\mathrm{observed}})`; a two-sided alternative uses
 both tails. This describes the inference, not a calculation added to the lab
@@ -60,19 +61,20 @@ separately designed test; the default zero-difference question doesn't do so.
 Unequal variances are allowed, but independence isn't optional. A paired design
 instead analyzes within-pair differences and their variance, retaining the
 covariance that an independent-samples denominator omits. Severe skew, rare
-outliers or small samples can also make the t approximation poor. "Welch"
-doesn't mean assumption-free, and a nonsignificant result isn't equivalence.
-See `NIST's two-sample t reference
+outliers or small samples can also make the t-distribution approximation poor.
+"Welch" doesn't mean assumption-free, and a nonsignificant result isn't equivalence.
+See `NIST's two-sample t-test reference
 <https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm>`_.
 
-Welch/t does not determine perfcheck PASS/FAIL and does not change product policy.
+Welch's t-test does not determine perfcheck PASS/FAIL and does not change product
+policy.
 
 Seeded permutation
 ------------------
 
 Dataset: the same current ``(4, 5, 6)`` and baseline ``(1, 2, 3)`` values.
 
-Question: under label relabeling, is the current-minus-baseline mean difference
+Question: under relabeling, is the current-minus-baseline mean difference
 unusually large (the preselected greater tail, including equality)?
 
 Assumptions: exchangeability of labels under the null must follow from the
@@ -146,7 +148,7 @@ wins and one tie, so :math:`U/9=0.611111` with half credit for the tie. This is
 an observed rank score, not a posterior probability or a practical effect size
 in measurement units. Monotone transformations preserve these ranks but can
 change mean differences; ranks discard magnitude information. No rank-test
-p-value is computed. See `the Mann/Whitney lecture notes
+p-value is computed. See `the Mann--Whitney lecture notes
 <https://biostat.jhsph.edu/~iruczins/teaching/140.652/lecture26.pdf>`_.
 
 More precisely, **strictly increasing** transformations preserve these ranks
@@ -225,7 +227,7 @@ distribution justified by label invariance, ranks measure ordering rather than
 units, and the Bayesian example estimates a cutoff-exceedance probability.
 None can be substituted silently for another. The classical normal variance
 ratio :math:`F=s_c^2/s_b^2` is yet another question: under independent normal
-samples with equal population variances it has an F reference distribution
+samples with equal population variances it has an F-distribution
 with :math:`n_c-1,n_b-1` degrees of freedom. It tests variances, not mean
 regression, and is sensitive to nonnormality. A p-value is a tail summary
 used by many tests, not a fifth competing distributional model.

@@ -210,7 +210,7 @@ recorded evidence. For worked examples, see
 
    F-test
       In a two-variance comparison, a test based on a variance ratio whose
-      usual F reference distribution assumes independent normal samples.
+      usual reference F-distribution assumes independent normal samples.
       It is sensitive to nonnormality and isn't a test of mean regression.
 
    Holm procedure
@@ -431,6 +431,7 @@ recorded evidence. For worked examples, see
       the threshold is included matters for discrete variables. A test's
       p-value uses the tail or extremeness set defined by that test.
 
+   t-distribution
    t distribution
       A symmetric reference distribution with a degrees-of-freedom
       parameter and heavier tails than a standard normal. It arises exactly
@@ -438,7 +439,7 @@ recorded evidence. For worked examples, see
       approximately in procedures such as Welch's test.
 
    t-test
-      A mean-comparison test using a t reference distribution under stated
+      A mean-comparison test using a t-distribution as its reference under stated
       assumptions. One-sample, paired, pooled two-sample, and Welch versions
       answer different design-specific questions.
 
@@ -476,6 +477,7 @@ recorded evidence. For worked examples, see
       cache filling. Time-based trimming can omit a known transient without
       proving that the retained window is stationary.
 
+   Welch's t-test
    Welch's test
       An unpaired comparison of two means that permits unequal variances,
       using separate variance estimates and approximate degrees of freedom.

@@ -55,7 +55,9 @@ by the sum of centered squared times. At elapsed seconds
 Subtracting the first retained timestamp gives the production time coordinate;
 shifting all times by a constant does not change this centered slope.
 
-These formulas mirror ``summary_statistics.py``: mean uses ``math.fsum``, SD
+These formulas mirror
+`summary_statistics.py <https://github.com/geoder101/perfcheck/blob/main/src/perfcheck/summary_statistics.py>`_:
+mean uses ``math.fsum``, SD
 uses Bessel's correction, and slope is centered least squares. Tests compare
 the toy results against :py:func:`NumPy mean <numpy.mean>`, linear quantiles,
 :py:func:`var <numpy.var>`/:py:func:`std <numpy.std>` with ``ddof=1``, and
@@ -120,7 +122,8 @@ Advisory reference quantile
 For one current throughput value ``20``, orientation gives ``-20``. The baseline
 upper-tail linear quantile at ``1 - 0.025`` is ``-25.25``, giving reference effect
 ``5.25``. It exceeds threshold ``5`` strictly and flags an anomaly. As in
-``bootstrap_reference.py``, this is advisory only: the result remains
+`bootstrap_reference.py <https://github.com/geoder101/perfcheck/blob/main/src/perfcheck/bootstrap_reference.py>`_,
+this is advisory only: the result remains
 INCONCLUSIVE, has no bootstrap confidence interval, and cannot yield PASS/FAIL.
 Equality with the threshold would not flag an anomaly.
 

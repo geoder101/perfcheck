@@ -33,7 +33,7 @@ For either direction, the observed effect is then
    \widehat{\Delta} = \overline{z}_{\mathrm{current}}
     - \overline{z}_{\mathrm{baseline}}.
 
-Here :math:`x` is one selected per-run scalar, such as a run's P95, and
+Here :math:`x` is one selected per-run scalar, such as a run's p95, and
 :math:`z` is that scalar after applying the policy direction. Each bar means
 the arithmetic mean across eligible runs in the named cohort, with equal weight
 per run. The hat on :math:`\widehat{\Delta}` marks an observed estimate, not a
@@ -213,8 +213,8 @@ Production method and hypotheses
 
 Production uses a **two-independent-cohort percentile bootstrap of the
 difference in means of oriented per-run scalars**, followed by a strict
-lower-bound threshold rule. Even if the scalar is a run's P99, the between-run
-target is a mean of those scalars. This isn't a t-test, Welch test, F-test,
+lower-bound threshold rule. Even if the scalar is a run's p99, the between-run
+target is a mean of those scalars. This isn't a t-test (including Welch's), F-test,
 Mann--Whitney test, permutation test, Bayesian analysis, or p-value engine.
 
 Under a sampling model with stable cohort populations and finite expectations,
@@ -245,8 +245,8 @@ calibration. ``PASS`` means the bound didn't strictly exceed :math:`T`, not
 acceptance of :math:`H_0`, proof of safety, or equivalence. A failure is the
 configured policy breach, not proof of causality.
 
-For comparison, :doc:`comparative-methods` and lesson 10 actually compute a
-Welch statistic and approximate degrees of freedom without a Welch p-value,
+For comparison, :doc:`comparative-methods` and lesson 10 actually compute
+Welch's t-statistic and approximate degrees of freedom without a Welch p-value,
 exact and seeded Monte Carlo permutation tails, tied-rank scores without a
 rank-test p-value, and a Beta posterior for cutoff-exceedance indicators.
 Its normal-tail, calibration, power and multiplicity laboratories are also

@@ -129,7 +129,8 @@ at the repository root:
 
 Inspect both report files in ``$WORK`` before cleanup. To reproduce regression,
 stop terminal A's fixture with Ctrl-C and start it again so query counters reset;
-use a fresh ``WORK``, set ``POLICY`` to ``tests/fixtures/policy-fail.json`` under
+use a fresh ``WORK``, set ``POLICY`` to
+`tests/fixtures/policy-fail.json <https://github.com/geoder101/perfcheck/blob/main/tests/fixtures/policy-fail.json>`_ under
 ``$ROOT``, and repeat the same four-run commands. The fixture's ``fail_metric``
 query supplies 10, 10, 20, 20 in collection order. Always use the selected policy
 for **all three stages**; never mix summaries from pass and regression policies.
