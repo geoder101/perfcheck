@@ -113,7 +113,8 @@ distribution of possible resampled effects, not extra independent measured
 runs. These two illustrative draws aren't a sufficient production cohort or
 resampling budget, nor are they a claimed seed-specific sequence.
 
-Sampling uses NumPy's ``PCG64`` generator. The default seed is 42 and the
+Sampling uses NumPy's :py:class:`PCG64 <numpy.random.PCG64>` generator.
+The default seed is 42 and the
 default requested resample count is 10,000, so the same ordered inputs and
 options reproduce the same draws. The effective count is
 
@@ -166,7 +167,8 @@ justification. The production method doesn't do that.
 Bounds and their meanings
 -------------------------
 
-Perfcheck takes quantiles with NumPy's ``method="linear"`` convention. The
+Perfcheck takes quantiles with NumPy's
+:py:obj:`method="linear" <numpy.quantile>` convention. The
 decision bound is the empirical quantile at
 :math:`\alpha_{\mathrm{effective}}`:
 

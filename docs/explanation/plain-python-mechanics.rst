@@ -18,9 +18,9 @@ Location, spread, and slope
 ---------------------------
 
 For values ``(4, 6, 10, 14, 20)``, the mean is ``10.8``. Accumulating with
-``math.fsum`` avoids ordinary summation's unnecessary loss of precision.
+:py:func:`math.fsum` avoids ordinary summation's unnecessary loss of precision.
 Sample variance divides squared deviations by ``n - 1``, giving ``41.2``;
-``math.sqrt`` gives sample SD approximately ``6.418723``. Dividing by ``n``
+:py:func:`math.sqrt` gives sample SD approximately ``6.418723``. Dividing by ``n``
 would instead compute population variance, a different statistic.
 
 Written out, the calculations are
@@ -42,7 +42,8 @@ Linear quantiles sort the values and locate ``h = (n - 1) * q``. With
 ``j = floor(h)``, interpolate between the values at ``j`` and ``ceil(h)``
 using weight ``h - j``. Endpoints select the minimum and maximum; a singleton
 selects its only value. Here q90 is ``17.6``, not the nearest observed value.
-This is NumPy's explicit ``method="linear"`` convention, not a nearest-rank rule.
+This is NumPy's explicit :py:obj:`method="linear" <numpy.quantile>` convention,
+not a nearest-rank rule.
 
 For q90 specifically, :math:`h=4(0.9)=3.6`, so the weight on the fifth value
 is 0.6 and the result is :math:`14+0.6(20-14)=17.6`. Interpolation can return
@@ -56,7 +57,8 @@ shifting all times by a constant does not change this centered slope.
 
 These formulas mirror ``summary_statistics.py``: mean uses ``math.fsum``, SD
 uses Bessel's correction, and slope is centered least squares. Tests compare
-the toy results against NumPy mean, linear quantiles, ``var/std(ddof=1)``, and
+the toy results against :py:func:`NumPy mean <numpy.mean>`, linear quantiles,
+:py:func:`var <numpy.var>`/:py:func:`std <numpy.std>` with ``ddof=1``, and
 centered least squares with numerical tolerances. This is formula agreement
 on representative inputs, not bitwise equality for every floating-point input.
 The helpers reject empty/nonfinite inputs, undefined sample variance, and
@@ -85,9 +87,10 @@ fixed and compute many such differences; don't pool the groups and shuffle
 their labels, which would answer the permutation question in
 :doc:`comparative-methods` instead.
 
-The lesson uses ``random.Random`` with seeds 42 and 43 and 32 draws per cohort.
+The lesson uses :py:class:`random.Random` with seeds 42 and 43 and 32 draws per cohort.
 These bootstrap draws are educational and neither bitwise nor evidence-compatible
-with production NumPy PCG64. Production uses one fresh PCG64 stream per metric,
+with production NumPy :py:class:`PCG64 <numpy.random.PCG64>`.
+Production uses one fresh PCG64 stream per metric,
 draws current then baseline within each replicate, uses NumPy float64 means,
 and enforces at least ``2000 * enabled_metric_count`` resamples. The lesson's
 separate streams and tiny draw count intentionally do not reproduce that contract.

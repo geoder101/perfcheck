@@ -10,7 +10,7 @@ one run, not an estimate that automatically applies to a wider population. See
 
 Let the retained observations, ordered by timestamp, be
 :math:`(t_1, x_1), \ldots, (t_n, x_n)`. Calculations use the ordered values
-:math:`x_1, \ldots, x_n`. Floating-point sums use ``math.fsum`` rather than a
+:math:`x_1, \ldots, x_n`. Floating-point sums use :py:func:`math.fsum` rather than a
 naive left-to-right sum, reducing rounding error when magnitudes differ. It
 does not make finite-precision arithmetic exact or rescue a non-finite input.
 
@@ -55,7 +55,7 @@ Location and tails
 
 ``p50``, ``p90``, ``p95``, and ``p99``
    These are quantiles at :math:`p = 0.50, 0.90, 0.95, 0.99`, respectively,
-   using NumPy's ``linear`` method. For sorted values
+   using NumPy's :py:obj:`linear method <numpy.quantile>`. For sorted values
    :math:`y_0 \leq \cdots \leq y_{n-1}`, set :math:`h = (n - 1)p`,
    :math:`k = \lfloor h \rfloor`, and :math:`g = h-k`. The result is
 
