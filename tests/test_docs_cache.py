@@ -209,7 +209,11 @@ def test_generated_docs_do_not_invalidate_cache(
     previous = docs_inputs.docs_input_sha()
 
     # When: Sphinx and AutoAPI write generated output.
-    for relative in ("docs/_build/output.rst", "docs/reference/api/index.rst"):
+    for relative in (
+        "docs/_build/output.rst",
+        "docs/_build-dev/output.rst",
+        "docs/reference/api/index.rst",
+    ):
         path = tmp_path / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         _ = path.write_text("generated", encoding="utf-8")

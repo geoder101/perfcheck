@@ -8,12 +8,23 @@
   color-scheme: light;
 }
 
-.workflow-diagram object[type="image/svg+xml"] {
+.workflow-diagram object[type="image/svg+xml"],
+.workflow-diagram pre.mermaid {
   display: block;
   width: 100%;
   max-width: var(--workflow-width);
   height: auto;
   margin-inline: auto;
+}
+
+.workflow-diagram pre.mermaid {
+  padding: 0;
+  background: transparent;
+}
+
+.workflow-diagram pre.mermaid > svg {
+  width: 100%;
+  height: auto;
 }
 
 section.homepage > h1 {

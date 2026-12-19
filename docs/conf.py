@@ -1,5 +1,6 @@
 """Sphinx configuration for the perfcheck documentation."""
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -13,21 +14,27 @@ if TYPE_CHECKING:
     from sphinx.addnodes import pending_xref
     from sphinx.application import Sphinx
     from sphinx.environment import BuildEnvironment
+    from sphinx.util.tags import Tags
+
+tags: Tags = globals()["tags"]  # Provided by Sphinx for this configuration.
 
 project = "perfcheck"
 copyright = "2026, perfcheck contributors"  # noqa: A001 - Sphinx configuration name.
 needs_sphinx = "9.1"
 extensions = [
     "autoapi.extension",
-    "sphinx.ext.imgmath",
+    "sphinx.ext.mathjax" if tags.has("dev-rendering") else "sphinx.ext.imgmath",
     "sphinxcontrib.mermaid",
 ]
 imgmath_image_format = "svg"
 imgmath_use_preview = True
 _PROJECT_ROOT = Path(__file__).resolve().parents[1]
+mermaid_version = json.loads(
+    (_PROJECT_ROOT / "tools/docs/package-lock.json").read_text(encoding="utf-8")
+)["packages"]["node_modules/mermaid"]["version"]
 mermaid_cmd = [sys.executable, str(_PROJECT_ROOT / "tools/mermaid.py")]
 mermaid_cmd_shell = False
-mermaid_output_format = "svg"
+mermaid_output_format = "raw" if tags.has("dev-rendering") else "svg"
 mermaid_params = ["--no-font-embed"]
 mermaid_d3_zoom = False
 mermaid_fullscreen = False
@@ -50,7 +57,7 @@ mermaid_config = {
     "flowchart": {"htmlLabels": False, "rankSpacing": 24, "padding": 12},
 }
 nitpicky = True
-exclude_patterns = ["_build", "_templates"]
+exclude_patterns = ["_build", "_build-dev", "_templates"]
 
 autoapi_dirs = ["../src"]
 autoapi_root = "reference/api"

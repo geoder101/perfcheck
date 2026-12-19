@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .pytest_docs_cache/
 .docs_inputs_sha
+.docs_dev_inputs_sha
 .docs_build.lock
 .ruff_cache/
 .pyright/
@@ -12,6 +13,7 @@ dist/
 *.egg-info/
 __marimo__/
 docs/_build/
+docs/_build-dev/
 docs/reference/api/
 coverage/
 .coverage*

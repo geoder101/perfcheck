@@ -46,6 +46,7 @@ def docs_input_sha() -> str:
             if (
                 not path.is_file()
                 or "_build" in relative.parts
+                or "_build-dev" in relative.parts
                 or relative.is_relative_to("docs/reference/api")
             ):
                 continue

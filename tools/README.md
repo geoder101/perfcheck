@@ -83,6 +83,17 @@ already provisioned, so don't run `docs-tools` there. Read the
 selection, equation tools, and browser requirements rather than treating these
 helpers as an installer API.
 
+For faster editing, `just docs-check-dev` selects browser-side MathJax and Mermaid;
+`just docs-preview-dev [port]` serves that development build. Output lives in
+`docs/_build-dev/html` with a separate `.docs_dev_inputs_sha` key; it doesn't
+replace or satisfy the production SVG gate. Development builds need no LaTeX,
+`dvisvgm`, Mermaid CLI, Node, or Chrome; readers need JavaScript and the MathJax
+and Mermaid CDNs. Renderer errors are deferred to the browser. Both modes share
+the documentation build lock and accept `--fresh` on their check recipes.
+`just docs-cache-clear` clears both gate keys and the render-test cache.
+`just check-dev` runs the other standard gates with development docs, excluding
+production-only `docs_render` tests. The browser-rendering test still runs.
+
 ## Pages artifact validation
 
 [pages_authorization.py](pages_authorization.py) checks the staged documentation

@@ -19,12 +19,12 @@ def copy_docs_project(source: Path, destination: Path) -> None:
             source / directory,
             destination / directory,
             ignore=ignore_patterns(
-                "_build", "api", "__pycache__", "node_modules", ".cache"
+                "_build", "_build-dev", "api", "__pycache__", "node_modules", ".cache"
             ),
         )
 
 
-def build_docs(project: Path) -> subprocess.CompletedProcess[str]:
+def build_docs(project: Path, *, dev: bool = False) -> subprocess.CompletedProcess[str]:
     root = Path(__file__).parents[1]
     environment = os.environ.copy()
     cli = root / "tools/docs/node_modules/@mermaid-js/mermaid-cli/src/cli.js"
@@ -40,10 +40,11 @@ def build_docs(project: Path) -> subprocess.CompletedProcess[str]:
             "-b",
             "html",
             str(project / "docs"),
-            str(project / "docs/_build/html"),
+            str(project / "docs" / ("_build-dev" if dev else "_build") / "html"),
             "-E",
             "-a",
             "-W",
+            *(["-t", "dev-rendering"] if dev else []),
         ],
         cwd=root,
         env=environment,

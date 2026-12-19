@@ -102,13 +102,21 @@ docs-tools:
 docs-check *args:
   uv run python -m tools.docs_gate {{args}}
 
+# Build strict development HTML with browser-side MathJax and Mermaid.
+docs-check-dev *args:
+  uv run python -m tools.docs_gate --dev {{args}}
+
 # Preview already-built documentation locally, optionally choosing a port.
 docs-preview port="8000": docs-check
   python -m http.server --directory docs/_build/html {{port}}
 
+# Build and preview browser-rendered development documentation locally.
+docs-preview-dev port="8000": docs-check-dev
+  python -m http.server --directory docs/_build-dev/html {{port}}
+
 # Clear the content-addressed cache that lets the docs render tests reuse a build.
 docs-cache-clear:
-  rm -rf .pytest_docs_cache .docs_inputs_sha
+  rm -rf .pytest_docs_cache .docs_inputs_sha .docs_dev_inputs_sha
 
 # Regenerate the hosted versioned policy JSON Schema deterministically.
 schema-gen:
@@ -120,6 +128,9 @@ schema-check:
 
 # Run the standard local verification suite.
 check: lock-check schema-check format-check lint typecheck test examples-check docs-check build
+
+# Run the local quality gate with browser-rendered docs, excluding SVG render tests.
+check-dev: lock-check schema-check format-check lint typecheck (test "-m" "'not docs_render'") examples-check docs-check-dev build
 
 # Fast gate for the pull-request path: everything in check except the docs render.
 # Excludes docs-check (Mermaid/Chrome/LaTeX), which runs separately after merge.

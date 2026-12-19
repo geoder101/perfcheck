@@ -60,6 +60,16 @@ internal Python modules, not a supported public Python API.
 be reused across renderer configuration changes. Builds never install JS tools
 or browsers implicitly.
 
+For faster local editing, use `just docs-check-dev` or
+`just docs-preview-dev [port]`. These build into `docs/_build-dev/html` with
+browser-side MathJax and Mermaid instead of converting equations and diagrams
+to SVG during the build. No LaTeX, `dvisvgm`, Mermaid CLI, Node, or Chrome is
+needed for development builds. Viewing equations and diagrams requires
+JavaScript and access to the MathJax and Mermaid CDNs.
+Both documentation modes fail on Sphinx warnings and skip unchanged builds;
+append `--fresh` to either check recipe to force rebuilding. Development output
+and its cache key are separate from the SVG build used by `just check` and Pages.
+
 Diagrams use the docs-only `sphinxcontrib-mermaid==2.1.1` extension with
 `mermaid_output_format = "svg"` and `mermaid_cmd_shell = False`: Sphinx invokes
 the shell-free Python launcher in `tools/mermaid.py` to render at build time.
@@ -145,6 +155,12 @@ just check
 `just sync` installs the locked dev/docs/examples groups, excluding optional
 mutation tooling (and removes it after a pilot). Ordinary `just test` and
 `just check` remain coverage-free and mutation-free.
+
+For local development without image-rendering tools, run `just check-dev`.
+It runs the lock, schema, format, lint, type, application-test, executable-example,
+and distribution gates, plus `docs-check-dev`. Tests marked `docs_render` are
+excluded because they validate the production SVG pipeline; the browser-rendered
+development build remains tested. Use `just check` for the full production gate.
 
 ### Optional Podman environment
 

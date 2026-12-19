@@ -40,8 +40,10 @@ and lesson setup instructions. Teaching models don't add production CLI methods.
   these pages describe internals, not a supported public Python API.
 - `docs/_build/` is ignored build output. HTML and rendered assets go under
   `docs/_build/html/`; neither output tree is an authored documentation source.
+- `docs/_build-dev/` is separate ignored development output, with browser-rendered HTML
+  under `docs/_build-dev/html/`.
 
-Mermaid diagrams and equations are rendered at build time to local SVG assets.
+In the production build, Mermaid diagrams and equations become local SVG assets.
 Their native build dependencies differ from what readers need: viewing those
 assets doesn't require Node, Chrome, TeX, JavaScript, or a CDN connection.
 
@@ -56,6 +58,8 @@ just docs-tools         # explicitly provision native JS tools and Chrome
 just docs-check         # clean output, then build HTML with warnings as errors
 just docs-preview       # fresh checked build, then serve on port 8000
 just docs-preview 8765  # choose another port; stop the server with Ctrl-C
+just docs-check-dev     # faster browser-side MathJax and Mermaid build
+just docs-preview-dev   # build development HTML, then serve on port 8000
 ```
 
 `just docs-tools` runs npm's locked install with scripts disabled, then explicitly
@@ -64,6 +68,26 @@ updates. Builds don't implicitly install JS tools or browsers.
 `just docs-check` uses the optional docs dependency group and rebuilds without
 cached renderer assets. `just docs-preview [port]` depends on that check before
 serving `docs/_build/html`; stop preview processes when finished.
+
+`just docs-check-dev` uses the same strict Sphinx reference checks but loads
+MathJax instead of `imgmath` and emits Mermaid source for browser-side rendering.
+It writes to `docs/_build-dev/html` and has its own input-hash cache,
+so it neither overwrites nor satisfies the production SVG build. Both check
+recipes accept `--fresh`; otherwise unchanged successful builds are reused.
+Development builds need no LaTeX, `dvisvgm`, Mermaid CLI, Node, or Chrome. Viewing
+their equations and diagrams needs JavaScript and connections to the default
+MathJax and Mermaid CDNs. Equation and diagram rendering errors appear in the
+browser; the SVG production gate still checks build-time renderer failures.
+The browser's Mermaid version comes from `tools/docs/package-lock.json`, matching
+the locked production renderer's Mermaid dependency.
+`just docs-preview-dev [port]` serves the development output (default 8000).
+Both modes share a build lock because AutoAPI generates sources in the same
+checkout. Use `just docs-check` for production rendering and publishing checks.
+
+For a complete local development gate, `just check-dev` substitutes this
+browser-rendered docs build and excludes tests marked `docs_render`, while still
+running the development rendering test and the other standard quality gates.
+`just check` continues to run production SVG rendering and its render tests.
 
 For the [optional Podman environment](../README.md#optional-podman-environment),
 follow the root instructions instead: the image already provides the tools and

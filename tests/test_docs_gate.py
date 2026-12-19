@@ -80,6 +80,118 @@ def test_gate_runs_strict_build_when_inputs_changed(
     assert recorded == "changed-hash"
 
 
+def test_dev_build_does_not_reuse_or_overwrite_production_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Given: a successful production build but no development build.
+    key = "shared-input-hash"
+    production_key = tmp_path / "production-key"
+    dev_key = tmp_path / "dev-key"
+    production_index = tmp_path / "docs/_build/html/index.html"
+    production_index.parent.mkdir(parents=True)
+    _ = production_index.write_text("production SVG HTML", encoding="utf-8")
+    _ = production_key.write_text(key, encoding="utf-8")
+    monkeypatch.setattr(docs_gate, "_ROOT", tmp_path)
+    monkeypatch.setattr(docs_gate, "_STORED_KEY", production_key)
+    monkeypatch.setattr(docs_gate, "_BUILT_INDEX", production_index)
+    monkeypatch.setattr(docs_gate, "_DEV_STORED_KEY", dev_key)
+    monkeypatch.setattr(docs_gate, "_DEV_BUILT_INDEX", tmp_path / "dev-index.html")
+    monkeypatch.setattr(docs_gate, "docs_input_sha", lambda: key)
+    commands: list[list[str]] = []
+
+    def record(command: list[str], *_args: object) -> int:
+        commands.append(command)
+        return 0
+
+    monkeypatch.setattr(docs_gate, "_execute_build", record)
+    monkeypatch.setattr(sys, "argv", ["tools.docs_gate", "--dev"])
+
+    # When: development documentation is requested.
+    result = docs_gate.main()
+
+    # Then: only development output is cleaned and rendered, with strict MathJax.
+    assert result == 0
+    assert len(commands) == 2
+    assert commands[0] == [
+        "sphinx-build",
+        "-M",
+        "clean",
+        "docs",
+        str(tmp_path / "docs/_build-dev"),
+    ]
+    assert "-W" in commands[1]
+    assert commands[1][-2:] == ["-t", "dev-rendering"]
+    assert str(tmp_path / "docs/_build-dev") in commands[1]
+    assert dev_key.read_text(encoding="utf-8") == key
+    assert production_key.read_text(encoding="utf-8") == key
+    assert production_index.read_text(encoding="utf-8") == "production SVG HTML"
+
+
+@pytest.mark.parametrize("dev", [False, True])
+@pytest.mark.parametrize("fresh", [False, True])
+def test_dev_cache_never_satisfies_production_build(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, dev: bool, fresh: bool
+) -> None:
+    # Given: only the MathJax build has a matching cache key and HTML output.
+    key = "shared-input-hash"
+    dev_key = tmp_path / "dev-key"
+    dev_index = tmp_path / "dev-index.html"
+    _ = dev_key.write_text(key, encoding="utf-8")
+    _ = dev_index.write_text("MathJax HTML", encoding="utf-8")
+    monkeypatch.setattr(docs_gate, "_ROOT", tmp_path)
+    monkeypatch.setattr(docs_gate, "_STORED_KEY", tmp_path / "production-key")
+    monkeypatch.setattr(docs_gate, "_BUILT_INDEX", tmp_path / "production-index.html")
+    monkeypatch.setattr(docs_gate, "_DEV_STORED_KEY", dev_key)
+    monkeypatch.setattr(docs_gate, "_DEV_BUILT_INDEX", dev_index)
+    monkeypatch.setattr(docs_gate, "docs_input_sha", lambda: key)
+    steps = _track_build(monkeypatch)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "tools.docs_gate",
+            *(["--dev"] if dev else []),
+            *(["--fresh"] if fresh else []),
+        ],
+    )
+
+    # When: the selected build mode runs, optionally forcing a fresh render.
+    result = docs_gate.main()
+
+    # Then: only an unforced development build can reuse the development cache.
+    assert result == 0
+    assert steps == ([] if dev and not fresh else ["clean", "html"])
+
+
+@pytest.mark.parametrize("failed_step", ["clean", "html"])
+def test_failed_dev_build_invalidates_only_dev_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, failed_step: str
+) -> None:
+    # Given: both modes have recorded success before a forced development rebuild.
+    production_key = tmp_path / "production-key"
+    dev_key = tmp_path / "dev-key"
+    _ = production_key.write_text("production", encoding="utf-8")
+    _ = dev_key.write_text("development", encoding="utf-8")
+    monkeypatch.setattr(docs_gate, "_ROOT", tmp_path)
+    monkeypatch.setattr(docs_gate, "_STORED_KEY", production_key)
+    monkeypatch.setattr(docs_gate, "_DEV_STORED_KEY", dev_key)
+    monkeypatch.setattr(docs_gate, "docs_input_sha", lambda: "new-input-hash")
+
+    def fail(command: list[str], *_args: object) -> int:
+        return 1 if failed_step in command else 0
+
+    monkeypatch.setattr(docs_gate, "_execute_build", fail)
+    monkeypatch.setattr(sys, "argv", ["tools.docs_gate", "--dev", "--fresh"])
+
+    # When: cleaning or rendering the development output fails.
+    result = docs_gate.main()
+
+    # Then: the error propagates and development failure leaves production intact.
+    assert result == 1
+    assert not dev_key.exists()
+    assert production_key.read_text(encoding="utf-8") == "production"
+
+
 def test_gate_forces_build_with_fresh_flag(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
