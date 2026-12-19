@@ -58,6 +58,84 @@ across both cohorts, and source time intervals may not overlap. These checks
 make the recorded inputs traceable and consistently configured. They do not
 prove independence, exchangeability, representativeness, or causal similarity.
 
+.. _comparison-method-rationale:
+
+Why this comparison method?
+---------------------------
+
+Perfcheck's cohort method combines three choices: one scalar per run, an
+unpaired comparison of cohort means, and a percentile-bootstrap lower bound
+compared with a practical threshold. These choices fit the supported workflow;
+they do not establish that bootstrap is statistically superior to t-tests or
+other methods. This section explains the current design's tradeoffs, not a
+historical claim that comparative calibration selected the best procedure.
+
+Choose the experimental unit and pairing first
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Both bootstrap and t-based methods can operate on the same per-run summary
+scalars. If each run supplies a p95, either method can target a mean change in
+per-run p95 values. Neither needs to treat raw scrapes as independent runs.
+
+Perfcheck accepts separate current and baseline cohorts whose sizes may differ,
+and it records no baseline/current pair identities. Independent resampling fits
+an unpaired design with independent runs within and between cohorts. It doesn't
+make those independence assumptions true.
+
+A paired design instead needs meaningful matches defined before inspecting
+results, such as baseline and current runs within prespecified experimental
+blocks. A paired t-test analyzes the within-pair differences; a paired bootstrap
+resamples whole pairs or their differences. Shared block effects can cancel,
+improving precision. Perfcheck's independent cohort resampling discards that
+matching and may give inappropriate uncertainty for dependent cohorts. Equal
+list lengths, matching positions, or using summary scalars do not justify
+pairing. See :doc:`experimental-design` for the design requirements.
+
+Bootstrap versus t-based inference is a separate choice
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For unpaired run scalars, Welch's t-test is a relevant alternative: it also
+compares means, allows unequal variances and sample sizes, and could test
+worsening against the same practical margin. A paired t-test instead needs
+independent pairs; its exact small-sample justification assumes normally
+distributed differences, not normal raw measurements on each side.
+
+The percentile bootstrap approximates uncertainty from the observed cohorts
+without specifying a normal population model or using a t-distribution as the
+reference distribution. It can express asymmetric bounds in the metric's units. These
+are useful properties, not guarantees of better calibration or power. Small
+samples, heavy tails, missing rare events, and dependence can make the bootstrap
+approximation poor. A suitable t-based procedure can be simpler and perform
+better. See :doc:`comparative-methods` for the alternative questions and
+assumptions, and the limitations below for bootstrap failure modes.
+
+Why report a bound rather than a p-value?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The lower decision bound and ``practical_threshold`` have the same units. For
+example, a lower bound of 6 ms exceeds a threshold of 5 ms, making the policy
+breach interpretable alongside the observed effect. The threshold comes from
+operational requirements, not from statistical significance alone.
+
+A p-value-based method could also report an effect and interval and test against
+that margin. Bootstrapping is a technique that can support hypothesis testing;
+it is not the opposite of a p-value-based methodology. A suitably calibrated
+lower confidence bound can define a test by rejecting when it exceeds the null
+boundary, without explicitly simulating a null distribution or reporting a
+p-value. Perfcheck's particular percentile rule remains approximate; choosing
+a bound rather than a p-value does not by itself improve false-positive control.
+
+What evidence supports the choice?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The fixed resampling and serialization contracts make the recorded calculation
+reproducible and auditable. Those properties could also be built into a t-based
+method. Deterministic fixtures verify implementation behavior; they do not
+establish repeated-experiment error rates or superiority over alternatives.
+That would require comparative calibration of false-positive rates, coverage,
+and power across relevant sample sizes, distributions, and collection designs.
+The nominal alpha allocation described next is not such a validation.
+
 Alpha across enabled gates
 --------------------------
 

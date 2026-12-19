@@ -234,7 +234,8 @@ boundary.
        evidence, not a p-value or an interval with demonstrated nominal
        coverage. Its strict threshold rule yields the documented verdict.
      - Implemented. It determines perfcheck ``PASS`` or ``FAIL`` only after
-       valid multi-run method selection.
+       valid multi-run method selection. See
+       :ref:`comparison-method-rationale` for the design tradeoffs.
    * - Welch's t-test
      - Do two sample means differ under a specified null model? Welch's
        formulation permits unequal variances and uses an approximation for the
@@ -244,8 +245,9 @@ boundary.
      - `NIST's two-sample t-test reference
        <https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm>`_
        gives the statistic and Welch--Satterthwaite degrees of freedom.
-     - A t-statistic or a model-based tail calculation would concern the chosen
-       null model, not the configured practical threshold policy.
+     - The teaching example concerns a zero mean difference, not the configured
+       practical threshold policy. A separately specified Welch test could
+       instead test against a practical margin; it is not implemented here.
      - It does not determine perfcheck PASS/FAIL.
    * - F-test for variances
      - Does a variance ratio support a specified equal-variance null? A p-value
