@@ -1,0 +1,56 @@
+# Compose project for the catalog-search perfcheck demo.
+#
+# The runner (demo/runner/) orchestrates this project from the host with
+# `podman compose`. It builds and starts the observability services, recreates the
+# catalog app per phase to swap its implementation, drives k6 inside the k6
+# container, and runs perfcheck on the host against the catalog scrape endpoint.
+#
+# Because perfcheck runs on the host, Prometheus (and Grafana) publish their UI
+# ports to the host and the runner collects from http://localhost:9090. Within
+# the compose network the services reach each other by name (catalog:8000,
+# prometheus:9090).
+name: perfcheck-catalog-demo
+
+services:
+  catalog:
+    build:
+      context: ./app
+      dockerfile: Containerfile
+    environment:
+      # Default implementation; the runner swaps per phase via a compose override.
+      APP_IMPLEMENTATION: baseline
+    ports:
+      # Leave host port 8000 free for the documentation preview.
+      - "127.0.0.1:8080:8000"
+    restart: unless-stopped
+
+  prometheus:
+    build:
+      context: ./prometheus
+      dockerfile: Containerfile
+    volumes:
+      - prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
+
+  grafana:
+    build:
+      context: ./grafana
+      dockerfile: Containerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  k6:
+    build:
+      context: ./load/k6
+      dockerfile: Containerfile
+    # The k6 image's default entrypoint runs `k6` without a script and exits.
+    # Keep it alive so the runner can exec `k6 run` into it per load phase;
+    # the run is detached from this entrypoint.
+    entrypoint: ["sleep", "infinity"]
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:

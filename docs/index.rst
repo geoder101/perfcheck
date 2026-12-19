@@ -42,6 +42,11 @@ For a quick first run, use :doc:`tutorials/first-comparison`; for a complete
 artifact-to-CI walkthrough, use :doc:`tutorials/performance-verification-case-study`.
 The statistical teaching models explain assumptions without adding CLI methods.
 
+To try the same CLI workflow against a live local service, use the
+`catalog search demo <https://github.com/geoder101/perfcheck/blob/main/demo/README.md>`_.
+It runs separately from perfcheck's development environment and includes
+traffic generation, a Prometheus scrape target, and a Grafana dashboard.
+
 Choose the documentation path that fits your goal.
 
 .. toctree::

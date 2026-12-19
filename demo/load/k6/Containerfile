@@ -1,0 +1,7 @@
+# Demo k6 image with the load script baked in.
+#
+# The runner executes k6 inside this container; include the script in the image
+# so every run uses the built version without a runtime bind mount.
+FROM docker.io/grafana/k6:2.4.0
+
+COPY load.js /scripts/load.js

@@ -1,0 +1,131 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": { "type": "grafana", "uid": "-- System --" },
+        "enable": true,
+        "name": "Annotations & alerts",
+        "type": "system"
+      }
+    ]
+  },
+  "editable": true,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "demo-prometheus" },
+      "description": "Achieved search requests per second, by HTTP status.",
+      "fieldConfig": {
+        "defaults": { "unit": "reqps" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "id": 1,
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "title": "Achieved request rate by status",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(catalog_search_requests_total[1m]))",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "demo-prometheus" },
+      "description": "Requests currently being handled (in-flight).",
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "id": 2,
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "title": "In-flight requests",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "catalog_search_in_flight_requests",
+          "legendFormat": "in_flight"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "demo-prometheus" },
+      "description": "Requests waiting for a worker; rises when the pool saturates.",
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "id": 3,
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "title": "Worker queue depth",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "catalog_search_queue_depth",
+          "legendFormat": "queue_depth"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "demo-prometheus" },
+      "description": "Request latency distribution from the request-duration histogram.",
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "id": 4,
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "title": "Request latency percentiles",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(catalog_search_request_duration_seconds_bucket[1m])))",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(catalog_search_request_duration_seconds_bucket[1m])))",
+          "legendFormat": "p95"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "demo-prometheus" },
+      "description": "Server-side search failures per second.",
+      "fieldConfig": { "defaults": { "unit": "eps" } },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "id": 5,
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "title": "Search error rate (5xx)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum(rate(catalog_search_requests_total{status=\"500\"}[1m]))",
+          "legendFormat": "5xx"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "demo-prometheus" },
+      "description": "Mean request latency in seconds as the demo policy would read it.",
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "id": 6,
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "title": "Mean request latency (policy series)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum(rate(catalog_search_request_duration_seconds_sum[30s])) / sum(rate(catalog_search_request_duration_seconds_count[30s]))",
+          "legendFormat": "mean_latency"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["perfcheck", "demo"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "perfcheck catalog-search demo",
+  "uid": "perfcheck-catalog-demo",
+  "version": 1
+}

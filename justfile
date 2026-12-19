@@ -30,6 +30,10 @@ coverage-check:
 examples-check:
   uv run --group examples python -m tests.examples_check
 
+# Check the standalone demo using its own locked environment, without containers.
+demo-check:
+  just --justfile demo/justfile check
+
 # Run one notebook as a Marimo app.
 [unix]
 notebook-run $notebook:
@@ -127,14 +131,14 @@ schema-check:
   uv run python -m tools.schema_gate
 
 # Run the standard local verification suite.
-check: lock-check schema-check format-check lint typecheck test examples-check docs-check build
+check: lock-check schema-check format-check lint typecheck test examples-check demo-check docs-check build
 
 # Run the local quality gate with browser-rendered docs, excluding SVG render tests.
-check-dev: lock-check schema-check format-check lint typecheck (test "-m" "'not docs_render'") examples-check docs-check-dev build
+check-dev: lock-check schema-check format-check lint typecheck (test "-m" "'not docs_render'") examples-check demo-check docs-check-dev build
 
 # Fast gate for the pull-request path: everything in check except the docs render.
 # Excludes docs-check (Mermaid/Chrome/LaTeX), which runs separately after merge.
-fast-check: lock-check schema-check format-check lint typecheck test examples-check build
+fast-check: lock-check schema-check format-check lint typecheck test examples-check demo-check build
 
 # Run the optional Unix-only aggregation mutation pilot in isolation.
 mutation:

@@ -1,0 +1,7 @@
+# Demo Prometheus image with the shared prometheus.yml baked in.
+#
+# Include the scrape configuration in the image so startup needs no runtime
+# configuration bind mount.
+FROM docker.io/prom/prometheus:v3.17.0
+
+COPY --chown=nobody:nobody prometheus.yml /etc/prometheus/prometheus.yml

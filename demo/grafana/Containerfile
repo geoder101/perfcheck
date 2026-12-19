@@ -1,0 +1,8 @@
+# Demo Grafana image with provisioning and a dashboard baked in.
+#
+# Configuration is included in the image so provisioning works without runtime
+# bind mounts. Grafana reads these files on startup.
+FROM docker.io/grafana/grafana:13.4.0
+
+COPY provisioning/ /etc/grafana/provisioning/
+COPY dashboards/ /var/lib/grafana/dashboards/

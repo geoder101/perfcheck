@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/geoder101/perfcheck/refs/heads/main/schemas/v1/perfcheck-policy.schema.json",
+  "algorithm_manifest": {
+    "bootstrap": "pcg64-percentile-v1",
+    "eligibility": "trim-coverage-gap-v1",
+    "report": "canonical-json-markdown-v1",
+    "summary": "linear-quantile-v1"
+  },
+  "comparison_mode": "cohort_bootstrap",
+  "metrics": [
+    {
+      "direction": "higher_is_worse",
+      "eligibility": {
+        "cooldown_seconds": 0,
+        "max_gap_steps": 3,
+        "min_analysis_window_seconds": 300,
+        "min_coverage": 0.80000000000000004,
+        "min_points": 20,
+        "warmup_seconds": 0
+      },
+      "enabled": true,
+      "expected_label_names": [],
+      "metric_id": "latency",
+      "practical_threshold": 0.01,
+      "query": "sum(rate(catalog_search_request_duration_seconds_sum[30s])) / sum(rate(catalog_search_request_duration_seconds_count[30s]))",
+      "rate_window_seconds": 30,
+      "statistic": "mean",
+      "step_seconds": 15,
+      "unit": "seconds"
+    }
+  ],
+  "min_baseline_reference_runs": 2,
+  "min_baseline_runs": 2,
+  "min_current_runs": 2,
+  "nominal_alpha": 0.050000000000000003,
+  "policy_id": "perfcheck-demo",
+  "policy_sha256": "4e2fc50dc07679406b9ae3357d5902924aca75cafadaf45c0345b8dd900661ad",
+  "prometheus_url": "http://prometheus:9090",
+  "schema_version": 1,
+  "suite_id": "catalog-search-demo"
+}

@@ -19,6 +19,10 @@ No remote Prometheus or load generator is required.
 The supported interface is the public ``perfcheck`` CLI, not the
 educational Python helpers or internal artifact schemas.
 
+For real traffic and scrape data instead of a fixture, run the separate
+`catalog search demo <https://github.com/geoder101/perfcheck/blob/main/demo/README.md>`_.
+It exercises the same three CLI commands with a local catalog service and k6.
+
 Inputs and experimental plan
 ----------------------------
 

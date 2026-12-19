@@ -1,0 +1,24 @@
+# Prometheus configuration for the perfcheck catalog-search demo.
+#
+# The catalog service exposes a Prometheus text exposition at /metrics.
+# scrape_interval is kept at 10s so the 30s rate() lookback in the demo policy
+# always has several samples, and the 15s query step stays fully covered.
+global:
+  scrape_interval: 10s
+  scrape_timeout: 5s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: catalog
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - catalog:8000
+        labels:
+          env: perfcheck-demo
+    # Prefer the OpenMetrics/Text exposition the app serves; fall back to the
+    # classic Prometheus text format.
+    scrape_protocols:
+      - PrometheusText1.0.0
+      - OpenMetricsText1.0.0
+    # Accept the negotiated protocol without failing the scrape.

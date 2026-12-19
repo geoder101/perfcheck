@@ -76,7 +76,7 @@ is unchanged, and pull requests still always run the matrix.
 
 | Job | Runs on | What it proves |
 |-----|---------|----------------|
-| `check (ubuntu-latest)` | Linux | `just check`: lock/schema, format/lint/types, tests, examples, strict docs, and wheel/sdist builds. |
+| `check (ubuntu-latest)` | Linux | `just check`: lock/schema, format/lint/types, tests, examples, standalone demo checks, strict docs, and wheel/sdist builds. |
 | `check (macos-latest)` | macOS | The same full native gate, without weakening checks. |
 | `check (windows-latest)` | Windows | The same full native gate, without weakening checks. |
 | `coverage` | `ubuntu-latest` | The fresh full-suite combined coverage gate (`just coverage-check`, fixed 99% threshold) passes, then exports approved evidence. |
@@ -97,6 +97,12 @@ and Chrome. Optional Unix-only mutation/process tests and tests requiring absent
 external tools retain their explicit platform/resource skips; the full gate runs
 on each OS. No live external service is needed by application tests; Prometheus
 fixtures use loopback or mock transports.
+
+Both `just check` and `just fast-check` include `just demo-check`, which delegates
+to `demo/justfile` for lockfile, Python format/lint/type, and policy checks in the
+demo's own environment. This runs on all three operating systems without Podman,
+Prometheus, Grafana, or k6. The live Linux-oriented container experiments are
+separate from this gate.
 
 Warnings remain errors except two exact Marimo 0.25.2 import-time Windows asyncio
 policy deprecations. This owner-approved upstream compatibility exception is

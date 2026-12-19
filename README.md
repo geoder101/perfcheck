@@ -92,6 +92,10 @@ not application dependencies; no automatic `npm audit fix` is applied.
 
 ## Commands
 
+For a live local walkthrough of collection, summarization, and comparison,
+see the [catalog search demo](demo/README.md). It uses a separate uv project
+and a Podman stack; neither is required to use the perfcheck CLI.
+
 The supported workflow collects a portable raw run, summarizes a verified raw
 run, and compares current and baseline evidence under one policy. Use the live
 help for each command's required paths and options:
@@ -156,11 +160,18 @@ just check
 mutation tooling (and removes it after a pilot). Ordinary `just test` and
 `just check` remain coverage-free and mutation-free.
 
+`just demo-check` validates the standalone catalog demo's lockfiles, Python
+formatting, lint, types, and policy using its own `demo/.venv`. It runs as part of
+`just check`, `just fast-check`, and `just check-dev`, including the Linux, macOS,
+and Windows CI matrix. It needs no Podman or running services; see the
+[demo guide](demo/README.md#development-checks) for the separate live experiment.
+
 For local development without image-rendering tools, run `just check-dev`.
 It runs the lock, schema, format, lint, type, application-test, executable-example,
-and distribution gates, plus `docs-check-dev`. Tests marked `docs_render` are
-excluded because they validate the production SVG pipeline; the browser-rendered
-development build remains tested. Use `just check` for the full production gate.
+standalone-demo, and distribution gates, plus `docs-check-dev`. Tests marked
+`docs_render` are excluded because they validate the production SVG pipeline; the
+browser-rendered development build remains tested. Use `just check` for the full
+production gate.
 
 ### Optional Podman environment
 

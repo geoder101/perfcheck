@@ -122,6 +122,7 @@ def test_check_requires_lock_and_build_gates() -> None:
         "typecheck",
         "test",
         "examples-check",
+        "demo-check",
         "docs-check",
         "build",
     )

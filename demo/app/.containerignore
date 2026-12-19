@@ -1,0 +1,18 @@
+# Keep the Docker build context small and reproducible.
+# .venv is recreated inside the builder stage from the lockfile, so never ship a
+# local one. The lockfile itself IS needed by `uv sync --frozen`.
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.git/
+.gitignore
+build/
+dist/
+*.egg-info/
+Dockerfile
+Containerfile
+.containerignore

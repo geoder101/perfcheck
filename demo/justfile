@@ -1,0 +1,63 @@
+# All recipes run from demo/ and use its own uv project and environment.
+
+[unix]
+set shell := ["sh", "-cu"]
+
+[windows]
+set shell := ["powershell.exe", "-NoLogo", "-Command"]
+
+# List available demo commands.
+default:
+    @just --list
+
+# Install the demo's locked runtime and development dependencies.
+sync:
+    uv sync --locked
+
+# Verify both the runner and catalog application lockfiles.
+lock-check:
+    uv lock --check
+    uv --directory app lock --check
+
+# Apply the demo's Python formatter.
+format:
+    uv run --locked ruff format .
+
+# Check Python formatting without changing files.
+format-check:
+    uv run --locked ruff format --check .
+
+# Lint the runner and catalog application.
+lint:
+    uv run --locked ruff check .
+
+# Type-check the runner and catalog application.
+typecheck:
+    uv run --locked basedpyright
+
+# Verify the demo policy and its content hash.
+policy-check:
+    uv run --locked perfcheck policy check --input policies/demo-policy.json
+
+# Run the demo's independent quality checks; no containers are needed.
+check: lock-check format-check lint typecheck policy-check
+
+# Build and start the local demo stack.
+init:
+    uv run --locked python -m runner init
+
+# Show Compose service status.
+status:
+    uv run --locked python -m runner status
+
+# List available experiments.
+scenarios:
+    uv run --locked python -m runner scenarios
+
+# Run experiments, e.g. just run -s control-light.
+run *args:
+    uv run --locked python -m runner run {{args}}
+
+# Remove demo containers while retaining Prometheus data and output artifacts.
+down:
+    uv run --locked python -m runner down
